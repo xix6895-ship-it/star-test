@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>你的性格属于哪种明星？ · 趣味测试</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { background:#f3ece3; }
+  body {
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:#3a2e2a; min-height:100vh;
+    background: radial-gradient(120% 60% at 50% 0%, #faf3e7 0%, #f3ece3 55%, #eee2d2 100%);
+  }
+  .wrap { max-width:480px; margin:0 auto; padding:28px 20px 40px; }
+  .serif { font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif; }
+  .view { display:none; animation:fade .45s ease both; }
+  .view.on { display:block; }
+  @keyframes fade { from { opacity:0; transform:translateY(10px);} to { opacity:1; transform:none;} }
+
+  /* ---------- 封面 ---------- */
+  .cover-card {
+    background:#fffdf9; border:1px solid #e5d5bd; border-radius:18px;
+    padding:44px 28px 36px; text-align:center; position:relative;
+    box-shadow:0 12px 32px rgba(120,84,40,.12);
+  }
+  .cover-card::before {
+    content:""; position:absolute; inset:9px; border:1px solid #d9c193; border-radius:12px; pointer-events:none;
+  }
+  .cover-kicker { letter-spacing:.5em; font-size:12px; color:#b08a3e; margin-bottom:18px; }
+  .cover-title { font-size:40px; line-height:1.3; color:#5d2a33; font-weight:700; }
+  .cover-title em { font-style:normal; color:#a03d4e; }
+  .cover-sub { margin:20px auto 6px; font-size:15px; line-height:1.9; color:#7a675a; max-width:300px; }
+  .cover-meta { font-size:12px; color:#b39f8a; margin-top:14px; letter-spacing:.15em; }
+  .btn {
+    display:inline-block; margin-top:30px; padding:15px 52px; border:none; cursor:pointer;
+    background:linear-gradient(135deg,#a03d4e,#7e2f3e); color:#fdf6ea; font-size:17px;
+    letter-spacing:.3em; text-indent:.3em; border-radius:999px;
+    box-shadow:0 8px 20px rgba(126,47,62,.35); transition:transform .15s ease, box-shadow .15s ease;
+    font-family:inherit;
+  }
+  .btn:active { transform:scale(.97); box-shadow:0 4px 12px rgba(126,47,62,.3); }
+  .btn.ghost { background:#fffdf9; color:#8e3b46; border:1px solid #cfa3ab; box-shadow:none; letter-spacing:.15em; text-indent:.15em; padding:12px 34px; font-size:15px; }
+  .disclaimer { text-align:center; font-size:11px; color:#b39f8a; margin-top:22px; line-height:1.7; }
+
+  /* ---------- 答题 ---------- */
+  .progress-row { display:flex; align-items:center; gap:12px; margin:6px 2px 20px; }
+  .progress-track { flex:1; height:6px; background:#e7dac4; border-radius:99px; overflow:hidden; }
+  .progress-fill { height:100%; width:0; background:linear-gradient(90deg,#c9a24b,#a03d4e); border-radius:99px; transition:width .35s ease; }
+  .progress-num { font-size:12px; color:#a58a68; letter-spacing:.1em; white-space:nowrap; }
+  .q-card { background:#fffdf9; border:1px solid #e9dcc4; border-radius:16px; padding:28px 22px 24px; box-shadow:0 10px 26px rgba(120,84,40,.10); }
+  .q-tag { font-size:11px; letter-spacing:.4em; color:#b08a3e; margin-bottom:12px; }
+  .q-text { font-size:20px; line-height:1.6; color:#4a2f28; font-weight:600; margin-bottom:22px; }
+  .opt {
+    display:block; width:100%; text-align:left; cursor:pointer; font-family:inherit;
+    background:#faf5ec; border:1px solid #e7dac4; color:#54423a; border-radius:12px;
+    padding:15px 16px; font-size:15.5px; line-height:1.55; margin-bottom:12px;
+    transition:all .15s ease;
+  }
+  .opt:active, .opt:hover { background:#f7ead9; border-color:#c9a24b; }
+  .opt.picked { background:#a03d4e; border-color:#a03d4e; color:#fdf6ea; }
+
+  /* ---------- 结果 ---------- */
+  .result-card {
+    background:#fffdf9; border:1px solid #e5d5bd; border-radius:18px; overflow:hidden;
+    box-shadow:0 14px 34px rgba(120,84,40,.14); text-align:center;
+  }
+  .result-head { padding:34px 24px 6px; position:relative; }
+  .result-head::before { content:""; position:absolute; inset:9px; border:1px solid #d9c193; border-radius:12px; pointer-events:none; }
+  .result-kicker { letter-spacing:.5em; font-size:11px; color:#b08a3e; }
+  .result-name { font-size:38px; color:#5d2a33; font-weight:700; margin:14px 0 10px; line-height:1.25; }
+  .result-motto { font-size:16px; color:#a03d4e; line-height:1.7; padding:0 14px; }
+  .result-divider { width:56px; height:2px; background:linear-gradient(90deg,transparent,#c9a24b,transparent); margin:20px auto 4px; }
+  .result-body { padding:14px 28px 6px; text-align:left; }
+  .result-desc { font-size:15px; line-height:2.0; color:#54423a; }
+  .result-lines { padding:8px 28px 26px; text-align:left; }
+  .result-line { font-size:14.5px; line-height:1.8; color:#54423a; padding:11px 0; border-top:1px dashed #e2d2b6; }
+  .result-line b { color:#8e3b46; font-weight:600; margin-right:8px; letter-spacing:.1em; }
+  .share-hint {
+    margin:20px 4px 0; padding:16px 18px; background:#faf1de; border:1px dashed #c9a24b; border-radius:12px;
+    font-size:14px; line-height:1.8; color:#7a5c2e; text-align:center;
+  }
+  .result-actions { text-align:center; margin-top:20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 封面页 -->
+  <section id="view-cover" class="view on">
+    <div class="cover-card">
+      <div class="cover-kicker serif">趣 味 测 试</div>
+      <h1 class="cover-title serif">你的性格<br>属于哪种<em>明星</em>？</h1>
+      <p class="cover-sub">有的人是仙气刘亦菲，有的人是女王巩俐。<br>24 道题，测出你的性格是哪位明星同款。</p>
+      <button class="btn" id="btn-start">开始测试</button>
+      <div class="cover-meta">共 24 题 · 约 3 分钟 · 30 位明星</div>
+    </div>
+    <p class="disclaimer">娱乐测试，结果仅供娱乐<br>请凭第一直觉作答，答案没有对错</p>
+  </section>
+
+  <!-- 答题页 -->
+  <section id="view-quiz" class="view">
+    <div class="progress-row">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-num" id="progress-num">1 / 20</div>
+    </div>
+    <div class="q-card">
+      <div class="q-tag serif" id="q-tag">第 一 题</div>
+      <div class="q-text" id="q-text"></div>
+      <div id="q-opts"></div>
+    </div>
+    <p class="disclaimer">凭第一感觉选，测出来才准哦</p>
+  </section>
+
+  <!-- 结果页 -->
+  <section id="view-result" class="view">
+    <div class="result-card">
+      <div class="result-head">
+        <div class="result-kicker serif">你 的 明 星 性 格 款</div>
+        <div class="result-name serif" id="r-name"></div>
+        <div class="result-motto serif" id="r-motto"></div>
+        <div class="result-divider"></div>
+      </div>
+      <div class="result-body"><p class="result-desc" id="r-desc"></p></div>
+      <div class="result-lines">
+        <div class="result-line"><b>感情</b><span id="r-love"></span></div>
+        <div class="result-line"><b>事业</b><span id="r-career"></span></div>
+        <div class="result-line"><b>幸运提示</b><span id="r-lucky"></span></div>
+      </div>
+    </div>
+    <div class="share-hint">📸 长按截图保存你的明星卡<br>分享给闺蜜，喊她也来测测自己是哪种明星性格</div>
+    <div class="result-actions">
+      <button class="btn ghost" id="btn-again">再测一次</button>
+    </div>
+    <p class="disclaimer">娱乐测试，结果仅供娱乐，不构成任何人生建议</p>
+  </section>
+
+</div>
+<script>
+"use strict";
+/* ================= 数据区（与 content.md 同步） ================= */
+/* 选项格式：[文案, 主维度, 主分, 副维度, 副分] */
+const QUESTIONS = [
+ {
+  "q": "重要场合出场，你的状态更像？",
+  "o": [
+   [
+    "全场目光收割机，气场先到人后到",
+    "QI",
+    2,
+    "GE",
+    1
+   ],
+   [
+    "淡淡微笑，自带故事感",
+    "LING",
+    2,
+    "QI",
+    1
+   ],
+   [
+    "笑容满分，努力营业，谁都照顾到",
+    "QIN",
+    2,
+    "YE",
+    1
+   ],
+   [
+    "无所谓，舒服自在最重要",
+    "GE",
+    2,
+    "LING",
+    1
+   ]
+  ]
+ },
+ {
+  "q": "朋友对你的第一印象通常是？",
+  "o": [
+   [
+    "有点不好惹，有距离感",
+    "QI",
+    2,
+    "LI",
+    1
+   ],
+   [
+    "好相处，自来熟",
+    "QIN",
+    2,
+    "GE",
+    1
+   ],
+   [
+    "有点仙、有点特别，和别人不一样",
+    "LING",
+    2,
+    "GE",
+    1
+   ],
+   [
+    "靠谱稳重，让人安心",
+    "LI",
+    2,
+    "QIN",
+    1
+   ]
+  ]
+ },
+ {
+  "q": "面对镜头拍照，你最在行的是？",
+  "o": [
+   [
+    "眼神杀，一张封神",
+    "QI",
+    2,
+    "LING",
+    1
+   ],
+   [
+    "搞怪鬼脸，怎么好玩怎么来",
+    "GE",
+    2,
+    "QIN",
+    1
+   ],
+   [
+    "自然抓拍感，不刻意反而最好看",
+    "LING",
+    2,
+    "QIN",
+    1
+   ],
+   [
+    "甜美标准笑，亲和力拉满",
+    "QIN",
+    2,
+    "QI",
+    1
+   ]
+  ]
+ },
+ {
+  "q": "工作或学习里，你的风格是？",
+  "o": [
+   [
+    "目标明确，一路往上冲",
+    "YE",
+    2,
+    "LI",
+    1
+   ],
+   [
+    "灵感型，状态对了效率惊人",
+    "LING",
+    2,
+    "YE",
+    1
+   ],
+   [
+    "拼命型，卷起来自己都怕",
+    "YE",
+    2,
+    "QI",
+    1
+   ],
+   [
+    "计划型，步步为营不出错",
+    "LI",
+    2,
+    "YE",
+    1
+   ]
+  ]
+ },
+ {
+  "q": "突然被很多人讨论（上热搜那种），你的反应是？",
+  "o": [
+   [
+    "淡定，姐什么场面没见过",
+    "QI",
+    2,
+    "LI",
+    1
+   ],
+   [
+    "有点慌，先躲一躲风头",
+    "LING",
+    2,
+    "QIN",
+    1
+   ],
+   [
+    "幽默回应，玩梗化解",
+    "QIN",
+    2,
+    "QI",
+    1
+   ],
+   [
+    "借势营业，机会这不就来了",
+    "YE",
+    2,
+    "GE",
+    1
+   ]
+  ]
+ },
+ {
+  "q": "你的穿衣风格更接近？",
+  "o": [
+   [
+    "高级简约，靠质感取胜",
+    "QI",
+    2,
+    "LING",
+    1
+   ],
+   [
+    "甜美日常，亲和力满分",
+    "QIN",
+    2,
+    "LING",
+    1
+   ],
+   [
+    "个性混搭，绝不撞款",
+    "GE",
+    2,
+    "QI",
+    1
+   ],
+   [
+    "干练利落，效率至上",
+    "LI",
+    2,
+    "YE",
+    1
+   ]
+  ]
+ },
+ {
+  "q": "朋友最爱用哪个词形容你？",
+  "o": [
+   [
+    "清醒",
+    "LI",
+    2,
+    "QI",
+    1
+   ],
+   [
+    "有趣",
+    "GE",
+    2,
+    "QIN",
+    1
+   ],
+   [
+    "温柔",
+    "QIN",
+    2,
+    "LING",
+    1
+   ],
+   [
+    "有野心",
+    "YE",
+    2,
+    "LI",
+    1
+   ]
+  ]
+ },
+ {
+  "q": "遇到杠精和黑粉，你会？",
+  "o": [
+   [
+    "不理，回应都嫌掉价",
+    "QI",
+    2,
+    "LING",
+    1
+   ],
+   [
+    "霸气回怼，姐不惯着",
+    "GE",
+    2,
+    "QI",
+    1
+   ],
+   [
+    "自黑玩梗，四两拨千斤",
+    "QIN",
+    2,
+    "GE",
+    1
+   ],
+   [
+    "不说话，用成绩单打脸",
+    "YE",
+    2,
+    "LI",
+    1
+   ]
+  ]
+ },
+ {
+  "q": "如果出道，你的天赋点更可能点在？",
+  "o": [
+   [
+    "舞台型，灯光一亮就是我的主场",
+    "QI",
+    2,
+    "YE",
+    1
+   ],
+   [
+    "文艺型，写字、音乐、表演细腻动人",
+    "LING",
+    2,
+    "LI",
+    1
+   ],
+   [
+    "综艺型，天生梗王，气氛担当",
+    "QIN",
+    2,
+    "GE",
+    1
+   ],
+   [
+    "技能型，什么难学什么，越难越来劲",
+    "LI",
+    2,
+    "YE",
+    1
+   ]
+  ]
+ },
+ {
+  "q": "恋爱里你更像哪种？",
+  "o": [
+   [
+    "被追的那个，矜持又迷人",
+    "QI",
+    2,
+    "LING",
+    1
+   ],
+   [
+    "主动出击，喜欢就冲",
+    "YE",
+    2,
+    "GE",
+    1
+   ],
+   [
+    "黏人小甜心，爱就要表达出来",
+    "QIN",
+    2,
+    "LING",
+    1
+   ],
+   [
+    "独立空间派，各忙各的也安心",
+    "LI",
+    2,
+    "GE",
+    1
+   ]
+  ]
+ },
+ {
+  "q": "你的社交状态更像？",
+  "o": [
+   [
+    "朋友不多，但个个过命",
+    "LI",
+    2,
+    "QIN",
+    1
+   ],
+   [
+    "走到哪都是气氛组",
+    "QIN",
+    2,
+    "QI",
+    1
+   ],
+   [
+    "独来独往，享受孤独",
+    "GE",
+    2,
+    "LING",
+    1
+   ],
+   [
+    "人脉经营有方，谁都说得上话",
+    "YE",
+    2,
+    "QIN",
+    1
+   ]
+  ]
+ },
+ {
+  "q": "有人质疑你的实力，你会？",
+  "o": [
+   [
+    "冷笑，时间会证明一切",
+    "QI",
+    2,
+    "YE",
+    1
+   ],
+   [
+    "憋一口气，做到最好给他看",
+    "YE",
+    2,
+    "LI",
+    1
+   ],
+   [
+    "无所谓，我开心最重要",
+    "GE",
+    2,
+    "QIN",
+    1
+   ],
+   [
+    "有点受伤，但会默默调整状态",
+    "LING",
+    2,
+    "QIN",
+    1
+   ]
+  ]
+ },
+ {
+  "q": "你最想被人夸的是？",
+  "o": [
+   [
+    "有气质",
+    "LING",
+    2,
+    "QI",
+    1
+   ],
+   [
+    "有实力",
+    "YE",
+    2,
+    "LI",
+    1
+   ],
+   [
+    "有个性",
+    "GE",
+    2,
+    "LING",
+    1
+   ],
+   [
+    "好相处",
+    "QIN",
+    2,
+    "LI",
+    1
+   ]
+  ]
+ },
+ {
+  "q": "你的人生信条更接近哪句？",
+  "o": [
+   [
+    "做自己，不解释",
+    "GE",
+    2,
+    "QI",
+    1
+   ],
+   [
+    "努力不会骗人",
+    "YE",
+    2,
+    "LI",
+    1
+   ],
+   [
+    "平平安安、开开心心就是福",
+    "QIN",
+    2,
+    "LING",
+    1
+   ],
+   [
+    "要赢，也要赢得漂亮",
+    "QI",
+    2,
+    "LING",
+    1
+   ]
+  ]
+ },
+ {
+  "q": "在团队里，你通常是哪个角色？",
+  "o": [
+   [
+    "C 位担当，站中间不带怯的",
+    "QI",
+    2,
+    "YE",
+    1
+   ],
+   [
+    "开心果，有你在不冷场",
+    "QIN",
+    2,
+    "QI",
+    1
+   ],
+   [
+    "军师，关键时刻拿主意的人",
+    "LI",
+    2,
+    "QI",
+    1
+   ],
+   [
+    "隐形实力派，不声不响最靠谱",
+    "LING",
+    2,
+    "LI",
+    1
+   ]
+  ]
+ },
+ {
+  "q": "压力大到爆炸时，你靠什么回血？",
+  "o": [
+   [
+    "运动或工作，忙起来就忘了",
+    "YE",
+    2,
+    "LI",
+    1
+   ],
+   [
+    "躲起来充电，谁都别找我",
+    "LING",
+    2,
+    "GE",
+    1
+   ],
+   [
+    "找朋友吐槽，大笑一场就好了",
+    "QIN",
+    2,
+    "GE",
+    1
+   ],
+   [
+    "列计划，把问题一个个拆掉",
+    "LI",
+    2,
+    "YE",
+    1
+   ]
+  ]
+ },
+ {
+  "q": "你对「被看见、被喜欢」的态度是？",
+  "o": [
+   [
+    "顺其自然，是我的跑不掉",
+    "LING",
+    2,
+    "QI",
+    1
+   ],
+   [
+    "努力就是为了被看见，大大方方",
+    "YE",
+    2,
+    "QI",
+    1
+   ],
+   [
+    "红不红无所谓，自己开心最重要",
+    "GE",
+    2,
+    "QIN",
+    1
+   ],
+   [
+    "低调一点，树大招风",
+    "LI",
+    2,
+    "QIN",
+    1
+   ]
+  ]
+ },
+ {
+  "q": "哪种角色代入感最强、最像你？",
+  "o": [
+   [
+    "大女主 / 女王本王",
+    "QI",
+    2,
+    "YE",
+    1
+   ],
+   [
+    "白月光 / 仙女本仙",
+    "LING",
+    2,
+    "QIN",
+    1
+   ],
+   [
+    "叛逆酷姐，谁也不服",
+    "GE",
+    2,
+    "QI",
+    1
+   ],
+   [
+    "国民闺女 / 邻家姐姐",
+    "QIN",
+    2,
+    "LING",
+    1
+   ]
+  ]
+ },
+ {
+  "q": "你的表情管理是哪种？",
+  "o": [
+   [
+    "高冷脸，情绪从不挂脸上",
+    "LI",
+    2,
+    "QI",
+    1
+   ],
+   [
+    "喜怒哀乐全写在脸上，藏不住",
+    "QIN",
+    2,
+    "QI",
+    1
+   ],
+   [
+    "淡淡的，云淡风轻",
+    "LING",
+    2,
+    "LI",
+    1
+   ],
+   [
+    "气场脸，不笑的时候有点唬人",
+    "QI",
+    2,
+    "GE",
+    1
+   ]
+  ]
+ },
+ {
+  "q": "选一个最想去的度假方式？",
+  "o": [
+   [
+    "艺术之旅，看展、看演出、逛老城",
+    "LING",
+    2,
+    "LI",
+    1
+   ],
+   [
+    "热闹派对游，和朋友疯玩",
+    "QIN",
+    2,
+    "QI",
+    1
+   ],
+   [
+    "冒险挑战，越刺激越好",
+    "GE",
+    2,
+    "YE",
+    1
+   ],
+   [
+    "精致度假，吃好住好享受生活",
+    "QI",
+    2,
+    "QIN",
+    1
+   ]
+  ]
+ },
+ {
+  "q": "你最受不了哪种事？",
+  "o": [
+   [
+    "被安排、被定义、被贴标签",
+    "GE",
+    2,
+    "YE",
+    1
+   ],
+   [
+    "被忽视、被冷落",
+    "QIN",
+    2,
+    "QI",
+    1
+   ],
+   [
+    "被质疑专业和能力",
+    "LI",
+    2,
+    "YE",
+    1
+   ],
+   [
+    "被催着赶进度，节奏被打乱",
+    "LING",
+    2,
+    "QIN",
+    1
+   ]
+  ]
+ },
+ {
+  "q": "十年后，你希望自己活成什么样？",
+  "o": [
+   [
+    "行业顶端，名字就是招牌",
+    "YE",
+    2,
+    "QI",
+    1
+   ],
+   [
+    "状态松弛，依然有少年气",
+    "LING",
+    2,
+    "GE",
+    1
+   ],
+   [
+    "事业家庭都圆满，谁见了都羡慕",
+    "QIN",
+    2,
+    "LI",
+    1
+   ],
+   [
+    "财务自由，想干嘛就干嘛",
+    "LI",
+    2,
+    "YE",
+    1
+   ]
+  ]
+ },
+ {
+  "q": "好朋友遇到难处，你通常会？",
+  "o": [
+   [
+    "爽快帮忙，义气第一",
+    "QIN",
+    2,
+    "YE",
+    1
+   ],
+   [
+    "先问清情况，再量力而行",
+    "LI",
+    2,
+    "QIN",
+    1
+   ],
+   [
+    "帮可以，但边界要先讲清",
+    "QI",
+    2,
+    "LI",
+    1
+   ],
+   [
+    "默默帮一把，不求回报",
+    "LING",
+    2,
+    "QIN",
+    1
+   ]
+  ]
+ },
+ {
+  "q": "用一个词形容你想要的人生？",
+  "o": [
+   [
+    "璀璨",
+    "QI",
+    2,
+    "LING",
+    1
+   ],
+   [
+    "自由",
+    "GE",
+    2,
+    "LING",
+    1
+   ],
+   [
+    "滚烫",
+    "YE",
+    2,
+    "GE",
+    1
+   ],
+   [
+    "安稳",
+    "QIN",
+    2,
+    "LI",
+    1
+   ]
+  ]
+ }
+];
+
+/* 命格表顺序即同分优先顺序；score = 主维度×3 + 副维度×2 + 校准值 bias（-1~+2，平衡分布用） */
+const RESULTS = [
+ {
+  "name": "巩俐型",
+  "main": "QI",
+  "sub": "YE",
+  "bias": 0,
+  "motto": "女王气场 × 不服输的野心，往那一站就是答案。",
+  "desc": "你的性格底色和巩俐是一挂的：天生的主导感，不怒自威，谁在你面前都自动收一收气焰。你不是靠嗓门大，而是靠「我知道我是谁」的笃定。同时你心里一直有团火，不甘心平庸，越大的场面越兴奋。别人拼命想证明自己，你光是站在那里，就已经赢了气势这一局。",
+  "love": "只接受势均力敌的爱，能接住你气场的人才配站在你身边。",
+  "career": "适合掌舵和压阵的角色，越重要的场合越能发挥。",
+  "lucky": "你的好运，往往从一次「我不将就」开始。"
+ },
+ {
+  "name": "章子怡型",
+  "main": "QI",
+  "sub": "LI",
+  "bias": 0,
+  "motto": "冷静专业派，气场里带着分寸感。",
+  "desc": "你和章子怡像在「专业」二字上：有气场，但从不乱用；有野心，但全藏在准备里。别人靠运气，你靠的是把每一件事做到无可挑剔。你情绪稳定、目标清晰，越是被盯着看，越能稳住。这种人年轻时可能不显山露水，但时间越久越值钱，属于越老越吃香的款。",
+  "love": "慢热且挑剔，认定了才投入，不玩暧昧游戏。",
+  "career": "适合拼专业壁垒的领域，口碑就是你的通行证。",
+  "lucky": "把准备做满，好运自然不敢亏待你。"
+ },
+ {
+  "name": "林青霞型",
+  "main": "QI",
+  "sub": "LING",
+  "bias": 0,
+  "motto": "美得大气又飘逸，英气与仙气并存。",
+  "desc": "你的性格像林青霞：可刚可柔，既有撑得起大场面的气场，又有不食人间烟火的疏离感。你不需要讨好谁，自带一种「远观就很美」的氛围。年轻时靠脸，年长后靠韵味，说的就是你这种——时间在别人脸上是杀猪刀，在你这里是雕刻刀。",
+  "love": "爱得起放得下，你的潇洒最让人念念不忘。",
+  "career": "适合靠气质和质感吃饭的赛道，越沉淀越贵。",
+  "lucky": "保持你的疏离感，神秘就是你的护身符。"
+ },
+ {
+  "name": "全智贤型",
+  "main": "QI",
+  "sub": "QIN",
+  "bias": 0,
+  "motto": "女王的外壳，搞笑的灵魂，反差感拉满。",
+  "desc": "你和全智贤像在反差感：外表气场两米八，熟了之后发现你其实特别接地气、特别好笑。该端着的时候端得住，该放飞的时候比谁都疯。这种「可盐可甜」最要命，喜欢你的人会越了解越上头。你就是那种能把日子过成喜剧的女王。",
+  "love": "欣赏你的幽默感、接得住你梗的人，才是你的菜。",
+  "career": "适合需要表现力和亲和力双修的领域。",
+  "lucky": "笑出声的日子，好运都排队来敲门。"
+ },
+ {
+  "name": "斯嘉丽·约翰逊型",
+  "main": "QI",
+  "sub": "GE",
+  "bias": 0,
+  "motto": "性感又强势，我的规则我自己定。",
+  "desc": "你的性格和斯嘉丽·约翰逊是一路的：存在感极强，又带着点「别惹我」的酷。你对自己的魅力心里有数，从不靠它讨生活，反而把它当武器。你讨厌被定义，越说你不行你越要做到。成熟、清醒、有攻击性，这种女人味，是带刺的那种。",
+  "love": "要的是尊重和并肩，依附型选手请绕道。",
+  "career": "适合竞争激烈的舞台，你的胜负欲就是燃料。",
+  "lucky": "大胆一点，你的好运都藏在冒险那一边。"
+ },
+ {
+  "name": "刘亦菲型",
+  "main": "LING",
+  "sub": "QI",
+  "bias": 0,
+  "motto": "不争不抢，自带仙气，松弛里藏着底气。",
+  "desc": "你和刘亦菲像在那份「淡」：对名利热闹看得很轻，不抢镜、不炒作、不解释，但谁也没法忽略你。你的气质干净清透，情绪稳定得像一潭深水。别人卷生卷死，你用松弛感赢麻了。你的底气来自内心：我知道我很好，不需要全世界盖章。",
+  "love": "宁缺毋滥，对的人出现之前，一个人也过得很好。",
+  "career": "适合靠气质和作品说话的领域，慢就是你的快。",
+  "lucky": "不慌不忙的时候，好运最爱找你。"
+ },
+ {
+  "name": "汤唯型",
+  "main": "LING",
+  "sub": "LI",
+  "bias": 0,
+  "motto": "书卷气拉满，安静，但有自己的宇宙。",
+  "desc": "你的性格像汤唯：文艺、敏感、慢热，话不多但每句都有分量。你对世界有自己的理解方式，不随大流，也不屑于解释。你像那种会消失一阵子、再出现时整个人脱胎换骨的人。你的魅力是后劲型的，越品越有味，适合细水长流地发光。",
+  "love": "要灵魂共鸣，聊得来比什么都重要。",
+  "career": "适合深耕型、创作型的领域，慢工出细活。",
+  "lucky": "多读书、多独处，你的运气在安静里攒着。"
+ },
+ {
+  "name": "袁泉型",
+  "main": "LING",
+  "sub": "YE",
+  "bias": 0,
+  "motto": "安安静静往上走，低调的野心家。",
+  "desc": "你和袁泉像在「静水流深」：不爱出风头，不混圈子，但对自己的目标从没含糊过。别人热闹他们的，你默默把本事练到顶尖。你的野心不挂在嘴上，藏在日复一日的自律里。这种人最可怕——等大家注意到她时，她已经站到山顶了。",
+  "love": "细水长流型，要的是踏实和长久。",
+  "career": "适合靠硬功夫立身的领域，时间站在你这边。",
+  "lucky": "你的好运，是努力攒出来的复利。"
+ },
+ {
+  "name": "刘诗诗型",
+  "main": "LING",
+  "sub": "QIN",
+  "bias": 0,
+  "motto": "温婉亲和，淡然如菊，人缘好到离谱。",
+  "desc": "你的性格像刘诗诗：温柔、得体、不争抢，自带一种让人安心的气质。你不是没有脾气，而是修养好到懒得计较。谁跟你相处都觉得舒服，所以你的人缘总是莫名其妙地好。你的生活节奏不紧不慢，却什么都不缺——这种福气，是性格挣来的。",
+  "love": "温柔坚定型，你的好脾气只给值得的人。",
+  "career": "适合需要耐心和口碑的领域，口碑就是你的资产。",
+  "lucky": "与人为善，就是你最大的风水。"
+ },
+ {
+  "name": "周迅型",
+  "main": "LING",
+  "sub": "GE",
+  "bias": 0,
+  "motto": "精灵本灵，灵气里带着不驯服的劲儿。",
+  "desc": "你和周迅像在那股灵气：眼睛里有故事，性格里有野性。你感受力超强，开心和难过都比别人浓烈三分，活得特别「真」。你讨厌一成不变，讨厌被安排，人生信条就是体验、体验、再体验。这种人老了也像个少年，因为好奇心永远在线。",
+  "love": "爱得热烈纯粹，感觉对了什么都对。",
+  "career": "适合靠天赋和感受力吃饭的领域，别浪费你的灵气。",
+  "lucky": "跟着感觉走，你的直觉比导航准。"
+ },
+ {
+  "name": "杨紫琼型",
+  "main": "LI",
+  "sub": "QI",
+  "bias": 0,
+  "motto": "冷静自律的强者，优雅和力量感并存。",
+  "desc": "你的性格像杨紫琼：极度自律，极度靠谱，关键时刻永远是最稳的那一个。你不靠运气吃饭，靠的是几十年如一日的自我管理。你的气场不是装出来的，是实力撑起来的。年龄对你只是数字，因为你的状态永远在线——这种女人，越活越有杀伤力。",
+  "love": "欣赏强者，只和让自己变得更好的人同行。",
+  "career": "适合拼实力和耐力的赛道，你是长跑冠军型选手。",
+  "lucky": "自律给你自由，也给你源源不断的好运。"
+ },
+ {
+  "name": "孙俪型",
+  "main": "LI",
+  "sub": "YE",
+  "bias": 0,
+  "motto": "自律到可怕，事业家庭都要赢。",
+  "desc": "你和孙俪像在那份「狠」：对自己狠，对目标狠，定了的事雷打不动地执行。你是计划型选手，人生被你过得井井有条，该拼的时候拼命，该养生的时候养生。别人羡慕你的状态，只有你知道那全是自律换来的。你的人生没有失控这个选项。",
+  "love": "理性择偶，感性经营，日子越过越有样。",
+  "career": "适合任何需要长期主义的领域，你熬得住。",
+  "lucky": "你的好运，全写在你的作息表里。"
+ },
+ {
+  "name": "高圆圆型",
+  "main": "LI",
+  "sub": "LING",
+  "bias": 0,
+  "motto": "清醒又清新，理性里带着温柔的光。",
+  "desc": "你的性格像高圆圆：头脑清醒，分寸感极好，美得毫不费力。你不炒作、不作妖，知道自己要什么、不要什么，拒绝起来温柔又坚定。你的气质是「干净」两个字，相处久了会发现，你的理性里藏着体贴，是让人越看越舒服的那种人。",
+  "love": "不将就也不将就别人，舒服的关系才长久。",
+  "career": "适合靠审美和口碑的领域，你的品味就是招牌。",
+  "lucky": "保持简单和干净，好运最爱干净的人。"
+ },
+ {
+  "name": "俞飞鸿型",
+  "main": "LI",
+  "sub": "QIN",
+  "bias": 0,
+  "motto": "知性从容，岁月拿你一点办法都没有。",
+  "desc": "你和俞飞鸿像在那份通透：想得明白，活得洒脱，对世俗的焦虑免疫。你亲和好相处，但内心有自己的秩序，谁也别想用「你应该」绑架你。你的魅力随年龄增值，因为脑子越活越清醒的人，脸上是不会有慌张的。",
+  "love": "精神契合最重要，聊得来胜过一切条件。",
+  "career": "适合靠见识和判断力的领域，越老越吃香。",
+  "lucky": "想通了，好运自然就通了。"
+ },
+ {
+  "name": "艾玛·沃特森型",
+  "main": "LI",
+  "sub": "GE",
+  "bias": 1,
+  "motto": "学霸的脑子，行动派的脾气，有想法更有态度。",
+  "desc": "你的性格像艾玛·沃特森：聪明、好学、有主见，从小就是「别人家的孩子」本孩。但你不止会读书，你还有态度——认定的事敢站出来，觉得不对的敢说不。你的个性长在脑子里，是那种越了解越觉得「这人有点东西」的类型。",
+  "love": "智性恋本恋，聊不到一块去免谈。",
+  "career": "适合靠知识和表达吃饭的领域，学无止境是你的主场。",
+  "lucky": "多读一本书，就多攒一分运气。"
+ },
+ {
+  "name": "杨幂型",
+  "main": "YE",
+  "sub": "QI",
+  "bias": 0,
+  "motto": "野心写在脸上，聪明挂在嘴边，谁红都不如自己红。",
+  "desc": "你和杨幂像在那股聪明劲儿：脑子转得快，嘴皮子利索，目标感强到藏都藏不住。你不怕被说有野心——有野心怎么了，你就是想赢，而且赢得理直气壮。你情商高、会来事，知道在什么场合说什么话。这种人注定是人群里的焦点，因为你根本不允许自己泯然众人。",
+  "love": "要势均力敌，拖后腿的感情你跑得比谁都快。",
+  "career": "天生的当家花旦，适合站在台前和聚光灯下。",
+  "lucky": "你的好运，都是自己挣来的，理直气壮收下。"
+ },
+ {
+  "name": "刘涛型",
+  "main": "YE",
+  "sub": "LI",
+  "bias": 0,
+  "motto": "能扛事的全能选手，靠谱是你的代名词。",
+  "desc": "你的性格像刘涛：事业心强，又极其靠谱，天塌下来你都能先列个解决方案。你是那种「有事找她准没错」的人，能干、周全、情绪稳。你的野心不张扬，全落实在行动里。别人夸你贤惠，你笑笑——你心里清楚，你靠的从来都是实力。",
+  "love": "经营型选手，认定了就好好过日子。",
+  "career": "适合操盘和统筹的角色，你是天生的定海神针。",
+  "lucky": "靠谱的人，运气从来不会差。"
+ },
+ {
+  "name": "泰勒·斯威夫特型",
+  "main": "YE",
+  "sub": "LING",
+  "bias": 1,
+  "motto": "把经历写成作品，把野心过成传奇。",
+  "desc": "你和泰勒·斯威夫特像在那份才华加野心：感受力细腻得能捕捉每一次心动和心碎，又有把这一切变成作品、变成事业的执行力。你不是恋爱脑，你是素材脑——人生所有经历，最后都为你所用。这种人最可怕的地方是：跌倒了都能写首歌红回来。",
+  "love": "爱得认真，但永远把自己排在第一位。",
+  "career": "适合创作加经营双修的赛道，你的感受力就是印钞机。",
+  "lucky": "把情绪变成作品，好运会自己找上门。"
+ },
+ {
+  "name": "赵丽颖型",
+  "main": "YE",
+  "sub": "QIN",
+  "bias": 0,
+  "motto": "拼命三娘本娘，圆脸也能扛起大女主。",
+  "desc": "你的性格像赵丽颖：出身普通不怕，肯拼就行。你长着一张亲和的脸，藏着一颗不服输的心。别人靠背景，你靠一股「我偏要做给你看」的狠劲。你的故事是最励志的那种——没有捷径，全是一步一个脚印踩出来的，所以你的成功谁也抢不走。",
+  "love": "慢热专一，认定了就是一辈子的事。",
+  "career": "适合从零打拼的赛道，你的韧性无人能敌。",
+  "lucky": "你的好运，是汗水兑换的，谁也偷不走。"
+ },
+ {
+  "name": "蕾哈娜型",
+  "main": "YE",
+  "sub": "GE",
+  "bias": 1,
+  "motto": "天后是副业，搞钱才是主业，拽得理直气壮。",
+  "desc": "你和蕾哈娜像在那份「拽」：有野心、有个性、有生意头脑，三样全占。你不满足于在一个领域发光，你要的是建立自己的版图。你的态度就是最好的广告：我喜欢，我就要，我就能。这种女王级的自信，是装不出来的，是实力给的底气。",
+  "love": "姐是来谈恋爱的，不是来扶贫的，拎得清。",
+  "career": "适合自己当老板，你的商业嗅觉是天赋。",
+  "lucky": "大胆开价，你的好运按你的身价结算。"
+ },
+ {
+  "name": "迪丽热巴型",
+  "main": "QIN",
+  "sub": "QI",
+  "bias": -1,
+  "motto": "明艳大美人，笑起来全世界都亮了。",
+  "desc": "你的性格像迪丽热巴：长着一张明艳大气的脸，性格却软乎乎的特别好rua。你亲和力爆棚，笑起来感染力极强，谁看了都心情好。但你可不是花瓶——该拼的时候你比谁都拼。这种「美貌与亲和齐飞」的配置，就是天生的观众缘本缘。",
+  "love": "甜起来齁人，你的快乐能治愈身边所有人。",
+  "career": "适合靠观众缘吃饭的领域，你就是行走的收视率。",
+  "lucky": "爱笑的女孩，运气已经被验证过很多次了。"
+ },
+ {
+  "name": "姚晨型",
+  "main": "QIN",
+  "sub": "LI",
+  "bias": 0,
+  "motto": "爽朗大妞，幽默里藏着清醒和通透。",
+  "desc": "你和姚晨像在那份爽朗：大方、幽默、接地气，跟谁都能聊到一块去。但你可不是傻大姐，你心里明镜似的，什么话该说、什么事该管，分寸拿捏得死死的。你的亲和是高情商的亲和，相处越久越觉得你靠谱，属于朋友圈里的核心人物。",
+  "love": "大大方方谈恋爱，舒服比浪漫重要。",
+  "career": "适合靠沟通和口碑的领域，你的人缘就是生产力。",
+  "lucky": "嘴甜心善的人，好运都排着队来。"
+ },
+ {
+  "name": "贾玲型",
+  "main": "QIN",
+  "sub": "YE",
+  "bias": 0,
+  "motto": "国民开心果，笑着笑着就把事业干成了。",
+  "desc": "你的性格像贾玲：亲和力天花板，谁见了你都想笑，安全感拉满。但别小看这份亲和——你心里有大目标，而且有把目标落地的本事。你用幽默化解一切尴尬，用真诚换来满天下朋友。这种人的人生是开挂的：因为全世界都愿意帮你。",
+  "love": "快乐型恋人，和你在一起永远不无聊。",
+  "career": "适合靠人格魅力开路的领域，你就是自己的招牌。",
+  "lucky": "你的人缘，就是你最大的运气。"
+ },
+ {
+  "name": "宋慧乔型",
+  "main": "QIN",
+  "sub": "LING",
+  "bias": -1,
+  "motto": "温柔治愈系，美得安安静静，却让人忘不掉。",
+  "desc": "你和宋慧乔像在那份温柔：说话轻声细语，做事不疾不徐，自带治愈气场。你的美是耐看型的，第一眼不炸场，相处久了谁都离不开。你的亲和里带着一点疏离的仙气，恰到好处的距离感，反而让人更想靠近你。",
+  "love": "细水长流，温柔就是你最大的杀手锏。",
+  "career": "适合靠气质和耐看度吃饭的领域，你是长红型选手。",
+  "lucky": "温柔的人，自有岁月偏爱。"
+ },
+ {
+  "name": "杨紫型",
+  "main": "QIN",
+  "sub": "GE",
+  "bias": 0,
+  "motto": "国民闺女本女，鬼马精灵，谁见谁喜欢。",
+  "desc": "你的性格像杨紫：接地气、梗多、没包袱，跟谁都能打成一片。你是朋友里的快乐源泉，也是长辈眼里的贴心小棉袄。但别以为你只是好玩——你对自己有股较真劲，该拼的时候一点不含糊。这种「可爱与实力并存」的配置，国民度就是这么来的。",
+  "love": "像朋友一样谈恋爱，快乐翻倍。",
+  "career": "适合靠国民度和实力双修的领域，路人缘是你的超能力。",
+  "lucky": "你的好运，一半来自你的好人缘。"
+ },
+ {
+  "name": "Lady Gaga型",
+  "main": "GE",
+  "sub": "QI",
+  "bias": 0,
+  "motto": "怪诞女王本王，生来就是与众不同。",
+  "desc": "你和 Lady Gaga 像在那份「我就是我」：个性强到溢出屏幕，世俗的眼光在你这里全部失效。你不是故意标新立异，你是真的无法忍受平庸。你的气场来自绝对的自我认同——我喜欢的样子，就是标准答案。这种人要么被说怪，要么被封神，而你显然是后者。",
+  "love": "要全盘接受你的奇奇怪怪，否则免谈。",
+  "career": "适合开创性的领域，你就是来打破规则的。",
+  "lucky": "越做自己，好运越汹涌。"
+ },
+ {
+  "name": "春夏型",
+  "main": "GE",
+  "sub": "LI",
+  "bias": 1,
+  "motto": "文艺又清醒，想法比同龄人深一个维度。",
+  "desc": "你的性格像春夏：年纪不大，想法却特别通透，说话总能说到人心坎里。你有个性，但不是叛逆给别人看的，是真的想明白了自己要什么。你的理性带着文艺的温度，既不冷漠也不煽情。这种「清醒的少年气」，是娱乐圈最稀缺的款，也是生活里最难得的款。",
+  "love": "灵魂契合型，聊得深比聊得甜重要。",
+  "career": "适合靠表达和思考吃饭的领域，你的观点就是价值。",
+  "lucky": "想得通透的人，好运不会绕路。"
+ },
+ {
+  "name": "蔡依林型",
+  "main": "GE",
+  "sub": "YE",
+  "bias": 0,
+  "motto": "地才本才，用努力把个性练成招牌。",
+  "desc": "你和蔡依林像在那份不服输：天赋不够？练！别人质疑？做到！你把「努力」两个字练成了自己的风格，个性不是天生的任性，是日复一日打磨出来的锋芒。你对自己狠到可怕，但正是这份狠，让你从被嘲笑的那个，变成别人翻不过去的山。",
+  "love": "先爱自己，你的自律值得最好的人。",
+  "career": "适合拼技艺的领域，你的努力密度无人能及。",
+  "lucky": "你的好运，是练出来的肌肉记忆。"
+ },
+ {
+  "name": "王菲型",
+  "main": "GE",
+  "sub": "LING",
+  "bias": 0,
+  "motto": "空灵又任性，天后就是天后，不解释。",
+  "desc": "你的性格像王菲：仙气飘飘，又任性得理直气壮。你活在自己的世界里，规则、眼光、议论，统统与你无关。你的个性不是叛逆，是通透到极致之后的随心所欲。这种人一辈子都在做自己，所以一辈子都年轻——因为她的灵魂从没被生活磨过。",
+  "love": "合则来不合则散，爱得起更放得下。",
+  "career": "适合靠天赋和状态吃饭的领域，你的存在就是作品。",
+  "lucky": "随心所欲的时候，好运最爱凑热闹。"
+ },
+ {
+  "name": "莫文蔚型",
+  "main": "GE",
+  "sub": "QIN",
+  "bias": 0,
+  "motto": "风情万种又亲切，性感得毫不费力。",
+  "desc": "你和莫文蔚像在那份风情：有个性、有味道，性感得自然又高级，一点不刻意。你亲和爱笑，玩起来比谁都疯，认真起来又特别有魅力。你的女人味是阅历养出来的，带着故事感和幽默感，这种配置越老越迷人，是时间追着喂饭吃的款。",
+  "love": "享受爱情但不依附，你的魅力自给自足。",
+  "career": "适合靠风格立足的领域，你的味道无人能复制。",
+  "lucky": "状态越松弛，你的魅力运越旺。"
+ }
+];
+
+/* ================= 逻辑区 ================= */
+const DIMS = ["QI","LING","LI","YE","QIN","GE"];
+const CN_NUM = ["一","二","三","四","五","六","七","八","九","十","十一","十二","十三","十四","十五","十六","十七","十八","十九","二十","二十一","二十二","二十三","二十四"];
+let cur = 0;
+let scores = null;
+
+function resetScores(){ scores = {}; DIMS.forEach(d => scores[d] = 0); }
+function show(id){
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("on"));
+  document.getElementById(id).classList.add("on");
+  window.scrollTo(0,0);
+}
+function renderQuestion(){
+  const item = QUESTIONS[cur];
+  document.getElementById("q-tag").textContent = "第 " + CN_NUM[cur] + " 题";
+  document.getElementById("q-text").textContent = item.q;
+  document.getElementById("progress-num").textContent = (cur+1) + " / " + QUESTIONS.length;
+  document.getElementById("progress-fill").style.width = (cur / QUESTIONS.length * 100) + "%";
+  const box = document.getElementById("q-opts");
+  box.innerHTML = "";
+  item.o.forEach(opt => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.type = "button";
+    b.textContent = opt[0];
+    b.addEventListener("click", () => pick(b, opt));
+    box.appendChild(b);
+  });
+}
+function pick(btn, opt){
+  btn.classList.add("picked");
+  scores[opt[1]] += opt[2];
+  scores[opt[3]] += opt[4];
+  setTimeout(() => {
+    cur++;
+    if (cur < QUESTIONS.length) renderQuestion();
+    else showResult();
+  }, 180);
+}
+function computeResult(){
+  let best = null, bestScore = -1;
+  RESULTS.forEach(r => {
+    const s = scores[r.main] * 3 + scores[r.sub] * 2 + (r.bias || 0);
+    if (s > bestScore) { bestScore = s; best = r; }
+  });
+  return best;
+}
+function showResult(){
+  const r = computeResult();
+  document.getElementById("progress-fill").style.width = "100%";
+  document.getElementById("r-name").textContent = r.name;
+  document.getElementById("r-motto").textContent = r.motto;
+  document.getElementById("r-desc").textContent = r.desc;
+  document.getElementById("r-love").textContent = r.love;
+  document.getElementById("r-career").textContent = r.career;
+  document.getElementById("r-lucky").textContent = r.lucky;
+  show("view-result");
+}
+document.getElementById("btn-start").addEventListener("click", () => {
+  resetScores(); cur = 0; renderQuestion(); show("view-quiz");
+});
+document.getElementById("btn-again").addEventListener("click", () => {
+  resetScores(); cur = 0; renderQuestion(); show("view-quiz");
+});
+</script>
+</body>
+</html>
